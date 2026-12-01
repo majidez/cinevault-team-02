@@ -1,9 +1,69 @@
-import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet, View } from 'react-native';
-import { PaperProvider, Text } from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { cineVaultTheme, colors } from './theme';
+import React, { useState } from "react";
+import { View, Text, TextInput, ScrollView,
+  StyleSheet, StatusBar } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from
+  "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
+import MovieDiscovery from "./components/MovieDiscovery";
+
 export default function App() {
- return <PaperProvider theme={cineVaultTheme}><SafeAreaView style={s.safe}><LinearGradient colors={['#273E4D','#111722','#090B12']} style={s.background}><View style={s.mark}><Text style={s.markText}>C</Text></View><Text style={s.brand}>CINEVAULT</Text><Text style={s.kicker}>BUILD YOUR FILM COLLECTION</Text><Text style={s.title}>A home for stories worth keeping.</Text><Text style={s.copy}>Your cinematic film discovery experience starts here.</Text><View style={s.footer}><Text style={s.footerText}>EXPO  ×  REACT NATIVE PAPER</Text></View></LinearGradient></SafeAreaView></PaperProvider>;
+  const [search, setSearch] = useState("");
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.screen}>
+        <StatusBar barStyle="light-content" />
+        <ScrollView contentContainerStyle={styles.content}>
+          <Text style={styles.logo}>CINE
+            <Text style={styles.accent}>VAULT</Text>
+          </Text>
+          <Text style={styles.subtitle}>
+            Your personal movie universe
+          </Text>
+          <TextInput
+            style={styles.search}
+            placeholder="Search for a movie..."
+            placeholderTextColor="#A5A7BE"
+            value={search}
+            onChangeText={setSearch}
+          />
+          <LinearGradient
+            colors={["#624BC9", "#27254F"]}
+            style={styles.featured}
+          >
+            <Text style={styles.label}>FEATURED PREMIERE</Text>
+            <Text style={styles.poster}>🚀</Text>
+            <Text style={styles.headline}>Beyond Orion</Text>
+            <Text style={styles.description}>
+              An extraordinary journey beyond the stars.
+            </Text>
+            <Text style={styles.rating}>Sci-Fi  •  ★ 9.1</Text>
+          </LinearGradient>
+          <MovieDiscovery search={search} />
+        </ScrollView>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
 }
-const s=StyleSheet.create({safe:{flex:1,backgroundColor:colors.background},background:{flex:1,justifyContent:'center',alignItems:'center',padding:30},mark:{width:58,height:58,borderRadius:20,borderWidth:1,borderColor:'#8A7046',alignItems:'center',justifyContent:'center',backgroundColor:'#181711',marginBottom:19},markText:{color:colors.gold,fontSize:30,fontFamily:'serif',fontWeight:'800'},brand:{color:colors.text,fontSize:13,letterSpacing:4,fontWeight:'800'},kicker:{color:colors.gold,fontSize:9,letterSpacing:2,marginTop:37,marginBottom:12,fontWeight:'700'},title:{color:colors.text,fontSize:30,fontWeight:'700',textAlign:'center',lineHeight:37,maxWidth:300},copy:{color:colors.muted,fontSize:14,textAlign:'center',marginTop:13,lineHeight:21,maxWidth:280},footer:{position:'absolute',bottom:25},footerText:{color:'#687080',fontSize:9,letterSpacing:1.4}});
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: "#10121D" },
+  content: { padding: 20, paddingBottom: 36 },
+  logo: { color: "white", fontWeight: "900",
+    fontSize: 28, marginTop: 12 },
+  accent: { color: "#B5A3FF" },
+  subtitle: { color: "#AAA9BE", marginTop: 6,
+    marginBottom: 22 },
+  search: { backgroundColor: "#252638", color: "white",
+    padding: 15, borderRadius: 14, marginBottom: 20 },
+  featured: { borderRadius: 22, padding: 21 },
+  label: { color: "#E2DCFF", fontWeight: "bold",
+    fontSize: 11, letterSpacing: 1 },
+  poster: { fontSize: 70, textAlign: "center",
+    marginVertical: 18 },
+  headline: { color: "white", fontWeight: "bold",
+    fontSize: 27 },
+  description: { color: "#E4DEFF", marginTop: 9,
+    lineHeight: 20 },
+  rating: { color: "#FFD26C", marginTop: 12,
+    fontWeight: "bold" },
+});
